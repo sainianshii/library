@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Student</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body{
+            margin:0;
+            font-family:'Poppins', sans-serif;
+            background: linear-gradient(to right, #3e2723, #5d4037);
+            color:white;
+        }
+
+        .top-bar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:15px 40px;
+        }
+
+        .top-bar a{
+            background:#8d6e63;
+            padding:10px 20px;
+            color:white;
+            text-decoration:none;
+            border-radius:20px;
+        }
+
+        .box{
+            width:420px;
+            margin:40px auto;
+            background:rgba(255,255,255,0.1);
+            padding:30px;
+            border-radius:15px;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        label{
+            display:block;
+            margin:12px 0 6px;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            border-radius:6px;
+            border:none;
+        }
+
+        .btn-group{
+            display:flex;
+            justify-content:space-between;
+            margin-top:20px;
+        }
+
+        button, .back-btn{
+            padding:10px 18px;
+            border:none;
+            border-radius:8px;
+            background:#8d6e63;
+            color:white;
+            font-size:15px;
+            cursor:pointer;
+            text-decoration:none;
+        }
+
+        button:hover, .back-btn:hover{
+            background:#a1887f;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    <h3>✏️ Edit Student</h3>
+    <a href="/">🏠 Home</a>
+</div>
+
+<div class="box">
+    <h2>Edit Student Details</h2>
+
+    <form th:action="@{/students/update/{id}(id=${student.id})}"
+          th:object="${student}" method="post">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <label>Name</label>
+        <input type="text" th:field="*{name}" required>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}" required>
+
+        <label>Course</label>
+        <input type="text" th:field="*{course}" required>
+
+        <div class="btn-group">
+            <button type="submit">Update</button>
+            <a href="/students" class="back-btn">Back to Students</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

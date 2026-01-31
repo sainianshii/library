@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Issued Books</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        body{
+            margin:0;
+            font-family:'Poppins', sans-serif;
+            background: linear-gradient(to right, #3e2723, #5d4037);
+            color:white;
+        }
+
+        .top-bar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 40px;
+        }
+
+        .top-bar h2{
+            margin:0;
+        }
+
+        .top-bar .actions a{
+            text-decoration:none;
+            padding:10px 20px;
+            background:#8d6e63;
+            color:white;
+            border-radius:20px;
+            margin-left:10px;
+        }
+
+        .container{
+            background:white;
+            color:black;
+            margin:30px 60px;
+            padding:30px;
+            border-radius:15px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th, td{
+            padding:12px;
+            text-align:left;
+        }
+
+        thead{
+            background:#5d4037;
+            color:white;
+        }
+
+        tbody tr:nth-child(even){
+            background:#f2f2f2;
+        }
+
+        .return-btn{
+            background:#3e2723;
+            color:white;
+            padding:6px 12px;
+            border-radius:6px;
+            text-decoration:none;
+        }
+
+        .returned{
+            color:#3e2723;
+            font-weight:600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <h2>📖 Issued Books</h2>
+
+    <!-- ✅ YAHI SIRF NAYA PART ADD HUA HAI -->
+    <div class="actions">
+        <a th:href="@{/issues/add}">➕ Issue Book</a>
+        <a href="/">🏠 Home</a>
+    </div>
+</div>
+
+<div class="container">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Student</th>
+            <th>Book</th>
+            <th>Issue Date</th>
+            <th>Return Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="issue : ${issues}">
+            <td th:text="${issue.id}"></td>
+            <td th:text="${issue.student != null ? issue.student.name : 'N/A'}"></td>
+            <td th:text="${issue.book != null ? issue.book.title : 'N/A'}"></td>
+            <td th:text="${issue.issueDate}"></td>
+            <td th:text="${issue.returnDate}"></td>
+            <td>
+                <span th:if="${issue.returned}" class="returned">Returned</span>
+                <span th:if="${!issue.returned}">Issued</span>
+            </td>
+            <td>
+                <a th:if="${!issue.returned}"
+                th:href="@{/issues/return/{id}(id=${issue.id})}"
+                class="return-btn">Return</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

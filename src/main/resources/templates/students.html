@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Students | LMS</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body{
+            margin:0;
+            font-family:'Poppins', sans-serif;
+            background: linear-gradient(to right, #3e2723, #5d4037);
+        }
+
+        /* Navbar */
+        .navbar{
+            background: rgba(0,0,0,0.25);
+            padding:18px 40px;
+            color:#fff;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .navbar a{
+            color:#fff;
+            text-decoration:none;
+            background:#8d6e63;
+            padding:8px 18px;
+            border-radius:20px;
+        }
+        .navbar a:hover{
+            background:#a1887f;
+        }
+
+        /* Card */
+        .card{
+            background:#fff;
+            width:85%;
+            margin:40px auto;
+            padding:25px;
+            border-radius:14px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+            color:#4e342e;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+        th{
+            background:#6d4c41;
+            color:#fff;
+            padding:12px;
+        }
+        td{
+            padding:12px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+        tr:nth-child(even){
+            background:#f5f5f5;
+        }
+
+        .btn{
+            text-decoration:none;
+    padding:6px 14px;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:500;
+    margin-right:6px;
+    display:inline-block;
+
+        }
+        .edit{
+            background:#8d6e63;
+            color:white;
+        }
+        .delete{
+            background:#5d4037;
+            color:white;
+        }
+        .edit:hover{  background:#a1887f; }
+        .delete:hover{ background:#3e2723; }
+
+        .top-btn{
+            text-align:right;
+            margin-bottom:15px;
+        }
+        .top-btn a{
+            background:#6d4c41;
+            color:#fff;
+            padding:8px 18px;
+            border-radius:6px;
+            text-decoration:none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h3>🎓 Students</h3>
+    <a href="/">🏠 Home</a>
+</div>
+
+<div class="card">
+    <div class="top-btn">
+        <a href="/students/add">➕ Add Student</a>
+    </div>
+
+    <h2>Student List</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="student : ${students}">
+            <td th:text="${student.id}"></td>
+            <td th:text="${student.name}"></td>
+            <td th:text="${student.email}"></td>
+            <td th:text="${student.course}"></td>
+            <td>
+                <a th:href="@{/students/edit/{id}(id=${student.id})}" class="btn edit">Edit</a>
+                <a th:href="@{/students/delete/{id}(id=${student.id})}" class="btn delete">Delete</a>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>
